@@ -1,0 +1,57 @@
+CURRENT TESTS & VERIFICATION — TABLE OF CONTENTS
+================================================
+
+START HERE: Two kinds of tests are DIFFERENT.
+- MOCK tests use deliberately simplified/nonphysical water properties to
+  exercise code paths. They do NOT establish real-steam thermodynamics.
+- REAL tests require CoolProp, check model physics numerically, and produce
+  numerical evidence. PASS means consistency with the ASSUMED equations,
+  not proof that unmodeled hydraulic or equipment losses are negligible.
+
+REAL-CoolProp / INTEGRATION VERIFICATION
+  verify_physics_real.py       Main physics audit: 5 source scenarios, mass
+                               and energy balances, Rankine property relations,
+                               second law, constraints and convergence.
+                               Outputs tests/validation_results/physics_audit.*
+  verify_controller_real.py    Helium charge-valve dwell / switching audit.
+                               Outputs tests/validation_results/controller_audit.json.
+  verify_runtime.py            Headless runtime/schematic diagnostic; requires
+                               real model dependencies.
+
+CURRENT MOCK REGRESSION SCRIPTS (all kept because they still test v8.1 behavior)
+  test_envelope_mock.py       Shared mock CoolProp stub and envelope scenarios.
+  test_heat_exchanger_physics.py   Analytic balance / entropy checks for HX.
+  test_physics_fixes_mock.py  Integrated efficiency and post-trip limits.
+  test_v7_8_controller_mock.py   Valve dwell, chatter, independent alerts.
+  test_v7_7_display.py        Older-name test of still-current diagrams/metrics.
+  test_v7_9_state_and_replay.py   P-v states, specific volume and plots.
+  test_pressure_mission_mock.py  Mission pressure/pump lesson.
+  test_mission_sensitivity_mock.py Physical effects required for progression.
+  test_mission_nan_persistence.py Infeasible high-pressure NaN saving fix.
+  test_mission_UI_mock.py     Mission controls, navigation and replay.
+  test_freeplay_UI_smoke.py   Headless Free Play controls for 3 profiles.
+  test_v8_save_restore_mock.py    Named save/open/restore.
+  test_comparison_mock.py     Named cases and two-run comparison.
+  test_plot_explorer.py       Charts, units, plot tabulation.
+  test_navigation_mock.py    Native top navigation.
+  test_v8_features_mock.py   v8 broad regression, optimization and score.
+  __init__.py                Test module import helper (not a physics test).
+
+Why are older-numbered tests NOT all archived?
+The v7.7/7.8/7.9 tests cover features that are still present and should not
+regress. Their version numbers describe when they were written, not that they
+are obsolete. Only verify_freeplay_v2.py was clearly for a superseded model;
+it is preserved under archive/previous_versions/ but not in current tests.
+
+HOW TO RUN ON YOUR MAC
+In Terminal, change directory to the project root (folder containing app.py):
+  python3 -m tests.test_v8_features_mock
+  python3 -m tests.test_mission_nan_persistence
+  python3 -m tests.test_v8_save_restore_mock
+  python3 -m tests.verify_physics_real
+  python3 -m tests.verify_controller_real
+
+To run every MOCK test use Python's module execution of each test_*.py. Do not
+confuse mock passes with real-CoolProp numerical validation.
+
+This reorganization's regression status is in ../docs/REORGANIZATION_AUDIT.txt.

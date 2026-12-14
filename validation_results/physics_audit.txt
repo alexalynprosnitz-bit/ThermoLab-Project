@@ -1,0 +1,151 @@
+Real CoolProp version: 8.1.0
+ALL PASSED: True
+
+constant : PASS
+  PASS monotonic equal-length time series: points=641, ending at 1600.0 s
+  PASS helium energy closure: residual=2.3283e-08 J
+  PASS combined helium/salt energy closure: residual=-1.0431e-06 J
+  PASS helium charger never exceeds valve limit: largest=0.0119, user limit=0.3500
+  PASS helium_step_J: max error=4.5311e-09; tol=0.05
+  PASS salt_step_J: max error=3.68438e-07; tol=0.05
+  PASS salt_mass_step_kg: max error=2.83731e-14; tol=1e-06
+  PASS no concurrent salt charging and discharging: one-way dispatch policy
+  PASS pump entropy does not decrease: Δs=2.05168 J/(kg K)
+  PASS at least one operating Rankine point: 28 sampled of 641 operating points
+  PASS steam_energy_W: max discrepancy=1.7462e-10; tol=1.0
+  PASS turbine_W: max discrepancy=0; tol=1.0
+  PASS pump_W: max discrepancy=0; tol=1.0
+  PASS condenser_W: max discrepancy=0; tol=1.0
+  PASS electric_W: max discrepancy=0; tol=1.0
+  PASS rankine_first_law_W: max discrepancy=1.7462e-10; tol=1.0
+  PASS exhaust_quality_fraction: max discrepancy=0; tol=1e-07
+  PASS helium_heating_W: max discrepancy=7.567e-10; tol=1.0
+  PASS salt_charging_W: max discrepancy=1.819e-12; tol=1.0
+  PASS salt_discharging_W: max discrepancy=0; tol=1.0
+  PASS steam_inlet_K: max discrepancy=0.000178; tol=1.5
+  PASS turbine_entropy_J_kgK: max discrepancy=0; tol=0.05
+  PASS direct_he_to_water_W_K entropy generation nonnegative: min sampled entropy generation=154.4032 W/K
+  PASS salt_to_water_W_K entropy generation nonnegative: min sampled entropy generation=0.4588 W/K
+  PASS helium_to_salt_W_K entropy generation nonnegative: min sampled entropy generation=1.5649 W/K
+  PASS electrical energy and cycle energy ratio: η_rankine=26.741%, η_source=26.276%, electric=34.2762 kWh
+
+ramp : PASS
+  PASS monotonic equal-length time series: points=641, ending at 1600.0 s
+  PASS helium energy closure: residual=-7.6834e-08 J
+  PASS combined helium/salt energy closure: residual=-1.7956e-06 J
+  PASS helium charger never exceeds valve limit: largest=0.0000, user limit=0.3500
+  PASS helium_step_J: max error=4.51109e-09; tol=0.05
+  PASS salt_step_J: max error=4.82967e-07; tol=0.05
+  PASS salt_mass_step_kg: max error=2.8394e-14; tol=1e-06
+  PASS no concurrent salt charging and discharging: one-way dispatch policy
+  PASS pump entropy does not decrease: Δs=2.05168 J/(kg K)
+  PASS at least one operating Rankine point: 28 sampled of 641 operating points
+  PASS steam_energy_W: max discrepancy=1.7462e-10; tol=1.0
+  PASS turbine_W: max discrepancy=0; tol=1.0
+  PASS pump_W: max discrepancy=0; tol=1.0
+  PASS condenser_W: max discrepancy=0; tol=1.0
+  PASS electric_W: max discrepancy=0; tol=1.0
+  PASS rankine_first_law_W: max discrepancy=1.7462e-10; tol=1.0
+  PASS exhaust_quality_fraction: max discrepancy=0; tol=1e-07
+  PASS helium_heating_W: max discrepancy=8.7311e-10; tol=1.0
+  PASS salt_charging_W: max discrepancy=0; tol=1.0
+  PASS salt_discharging_W: max discrepancy=0; tol=1.0
+  PASS steam_inlet_K: max discrepancy=0.000178; tol=1.5
+  PASS turbine_entropy_J_kgK: max discrepancy=0; tol=0.05
+  PASS direct_he_to_water_W_K entropy generation nonnegative: min sampled entropy generation=154.4032 W/K
+  PASS salt_to_water_W_K entropy generation nonnegative: min sampled entropy generation=4.7384 W/K
+  PASS helium_to_salt_W_K was active: not active in this case; checked by separate case when flow occurs
+  PASS electrical energy and cycle energy ratio: η_rankine=26.173%, η_source=27.189%, electric=32.5573 kWh
+
+sinusoidal : PASS
+  PASS monotonic equal-length time series: points=641, ending at 1600.0 s
+  PASS helium energy closure: residual=-8.1956e-08 J
+  PASS combined helium/salt energy closure: residual=1.0058e-06 J
+  PASS helium charger never exceeds valve limit: largest=0.1557, user limit=0.3500
+  PASS helium_step_J: max error=4.51109e-09; tol=0.05
+  PASS salt_step_J: max error=3.62757e-07; tol=0.05
+  PASS salt_mass_step_kg: max error=5.67324e-14; tol=1e-06
+  PASS no concurrent salt charging and discharging: one-way dispatch policy
+  PASS pump entropy does not decrease: Δs=2.05168 J/(kg K)
+  PASS at least one operating Rankine point: 28 sampled of 641 operating points
+  PASS steam_energy_W: max discrepancy=1.1642e-10; tol=1.0
+  PASS turbine_W: max discrepancy=0; tol=1.0
+  PASS pump_W: max discrepancy=0; tol=1.0
+  PASS condenser_W: max discrepancy=0; tol=1.0
+  PASS electric_W: max discrepancy=0; tol=1.0
+  PASS rankine_first_law_W: max discrepancy=1.1642e-10; tol=1.0
+  PASS exhaust_quality_fraction: max discrepancy=0; tol=1e-07
+  PASS helium_heating_W: max discrepancy=1.1059e-09; tol=1.0
+  PASS salt_charging_W: max discrepancy=1.4552e-11; tol=1.0
+  PASS salt_discharging_W: max discrepancy=0; tol=1.0
+  PASS steam_inlet_K: max discrepancy=0.000178; tol=1.5
+  PASS turbine_entropy_J_kgK: max discrepancy=0; tol=0.05
+  PASS direct_he_to_water_W_K entropy generation nonnegative: min sampled entropy generation=154.4032 W/K
+  PASS salt_to_water_W_K entropy generation nonnegative: min sampled entropy generation=0.6670 W/K
+  PASS helium_to_salt_W_K entropy generation nonnegative: min sampled entropy generation=4.5933 W/K
+  PASS electrical energy and cycle energy ratio: η_rankine=26.665%, η_source=25.310%, electric=34.0279 kWh
+
+high_pressure : PASS
+  PASS monotonic equal-length time series: points=641, ending at 1600.0 s
+  PASS helium energy closure: residual=-4.61e-08 J
+  PASS combined helium/salt energy closure: residual=-1.5819e-06 J
+  PASS helium charger never exceeds valve limit: largest=0.0119, user limit=0.3500
+  PASS helium_step_J: max error=4.5402e-09; tol=0.05
+  PASS salt_step_J: max error=4.28701e-07; tol=0.05
+  PASS salt_mass_step_kg: max error=2.8407e-14; tol=1e-06
+  PASS no concurrent salt charging and discharging: one-way dispatch policy
+  PASS pump entropy does not decrease: Δs=3.08528 J/(kg K)
+  PASS at least one operating Rankine point: 28 sampled of 641 operating points
+  PASS steam_energy_W: max discrepancy=1.7462e-10; tol=1.0
+  PASS turbine_W: max discrepancy=0; tol=1.0
+  PASS pump_W: max discrepancy=0; tol=1.0
+  PASS condenser_W: max discrepancy=0; tol=1.0
+  PASS electric_W: max discrepancy=0; tol=1.0
+  PASS rankine_first_law_W: max discrepancy=1.7462e-10; tol=1.0
+  PASS exhaust_quality_fraction: max discrepancy=0; tol=1e-07
+  PASS helium_heating_W: max discrepancy=8.1491e-10; tol=1.0
+  PASS salt_charging_W: max discrepancy=4.5475e-13; tol=1.0
+  PASS salt_discharging_W: max discrepancy=0; tol=1.0
+  PASS steam_inlet_K: max discrepancy=0.00058789; tol=1.5
+  PASS turbine_entropy_J_kgK: max discrepancy=0; tol=0.05
+  PASS direct_he_to_water_W_K entropy generation nonnegative: min sampled entropy generation=171.1793 W/K
+  PASS salt_to_water_W_K was active: not active in this case; checked by separate case when flow occurs
+  PASS helium_to_salt_W_K entropy generation nonnegative: min sampled entropy generation=0.2000 W/K
+  PASS electrical energy and cycle energy ratio: η_rankine=26.835%, η_source=26.816%, electric=34.9797 kWh
+
+low_inventory : PASS
+  PASS monotonic equal-length time series: points=860, ending at 2147.5 s
+  PASS helium energy closure: residual=-7.4506e-09 J
+  PASS combined helium/salt energy closure: residual=-3.3528e-08 J
+  PASS helium charger never exceeds valve limit: largest=0.3500, user limit=0.3500
+  PASS helium_step_J: max error=4.5402e-09; tol=0.05
+  PASS salt_step_J: max error=2.47266e-07; tol=0.05
+  PASS salt_mass_step_kg: max error=7.10543e-15; tol=1e-06
+  PASS no concurrent salt charging and discharging: one-way dispatch policy
+  PASS pump entropy does not decrease: Δs=2.05168 J/(kg K)
+  PASS at least one operating Rankine point: 28 sampled of 754 operating points
+  PASS steam_energy_W: max discrepancy=1.1642e-10; tol=1.0
+  PASS turbine_W: max discrepancy=0; tol=1.0
+  PASS pump_W: max discrepancy=0; tol=1.0
+  PASS condenser_W: max discrepancy=0; tol=1.0
+  PASS electric_W: max discrepancy=0; tol=1.0
+  PASS rankine_first_law_W: max discrepancy=1.1642e-10; tol=1.0
+  PASS exhaust_quality_fraction: max discrepancy=0; tol=1e-07
+  PASS helium_heating_W: max discrepancy=8.7311e-10; tol=1.0
+  PASS salt_charging_W: max discrepancy=0; tol=1.0
+  PASS salt_discharging_W: max discrepancy=0; tol=1.0
+  PASS steam_inlet_K: max discrepancy=0.00073808; tol=1.5
+  PASS turbine_entropy_J_kgK: max discrepancy=0; tol=0.05
+  PASS direct_he_to_water_W_K entropy generation nonnegative: min sampled entropy generation=132.1707 W/K
+  PASS salt_to_water_W_K entropy generation nonnegative: min sampled entropy generation=16.1969 W/K
+  PASS helium_to_salt_W_K was active: not active in this case; checked by separate case when flow occurs
+  PASS electrical energy and cycle energy ratio: η_rankine=25.484%, η_source=24.483%, electric=35.9498 kWh
+
+CONVERGENCE {
+  "dt5_vs_dt1_electric_pct": 0.008094147743560716,
+  "dt2_5_vs_dt1_electric_pct": 0.0029337228264474263,
+  "hx8_vs_hx24_electric_pct": 0.00014141036310585166,
+  "dt2_5_vs_dt1_helium_temperature_K": 0.042079058831404836,
+  "note": "A turbine-trip boundary can cause step-size-sensitive discontinuities. Inspect case histories if differences are large.",
+  "pass": true
+}

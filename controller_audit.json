@@ -1,0 +1,13 @@
+{
+  "used_actual_CoolProp": true,
+  "charge_switches": 15,
+  "minimum_closed_duration_s": 30.0,
+  "max_helium_charge_fraction": 0.01639344262295082,
+  "valve_fraction_limit": 0.4,
+  "helium_energy_residual_J": -5.774199962615967e-08,
+  "whole_thermal_energy_residual_J": -1.9371509552001953e-07,
+  "rankine_trip_reason": null,
+  "thermal_limit": null,
+  "completed_duration_s": 1000.0,
+  "passed": true
+}

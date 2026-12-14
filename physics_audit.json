@@ -1,0 +1,907 @@
+{
+  "used_actual_CoolProp": true,
+  "coolprop_version": "8.1.0",
+  "all_pass": true,
+  "reference": "Borgnakke and Sonntag, Fundamentals of Thermodynamics, 8th ed., Chapters 4, 7 and 9",
+  "scope": "Algebra, mass/energy accounting, sampled entropy generation, steam states, numerical convergence; NOT equipment certification",
+  "cases": [
+    {
+      "case": "constant",
+      "parameters": {
+        "boiler_pressure_Pa": 4000000.0,
+        "condenser_pressure_Pa": 40000.0,
+        "water_flow_kg_s": 0.09,
+        "eta_turbine": 0.85,
+        "eta_pump": 0.85,
+        "eta_generator": 0.96,
+        "eta_feedpump_motor": 0.9,
+        "helium_flow_kg_s": 0.6,
+        "helium_cp_J_kgK": 5193.0,
+        "helium_loop_capacity_J_K": 80000.0,
+        "initial_helium_T_K": 813.15,
+        "UA_direct_W_K": 2600.0,
+        "UA_charge_W_K": 1600.0,
+        "salt_mass_kg": 1000.0,
+        "initial_hot_fraction": 0.5,
+        "hot_tank_initial_T_K": 773.15,
+        "cold_tank_initial_T_K": 573.15,
+        "salt_cp_J_kgK": 1500.0,
+        "salt_freeze_limit_K": 563.15,
+        "max_salt_flow_kg_s": 0.7,
+        "UA_discharge_W_K": 2400.0,
+        "desired_steam_heat_kW": 290.0,
+        "max_helium_charge_fraction": 0.35,
+        "profile": "constant",
+        "source_base_kW": 293.5,
+        "source_amplitude_kW": 50.0,
+        "period_s": 1000.0,
+        "ramp_start_s": 200.0,
+        "ramp_duration_s": 500.0,
+        "ramp_target_kW": 260.0,
+        "simulation_duration_s": 1600.0,
+        "dt_s": 2.5,
+        "exchanger_cells": 12,
+        "continue_thermal_after_trip": true
+      },
+      "completed_duration_s": 1600.0,
+      "trip_reason": null,
+      "thermal_limit": null,
+      "checks": [
+        {
+          "check": "monotonic equal-length time series",
+          "pass": true,
+          "detail": "points=641, ending at 1600.0 s"
+        },
+        {
+          "check": "helium energy closure",
+          "pass": true,
+          "detail": "residual=2.3283e-08 J"
+        },
+        {
+          "check": "combined helium/salt energy closure",
+          "pass": true,
+          "detail": "residual=-1.0431e-06 J"
+        },
+        {
+          "check": "helium charger never exceeds valve limit",
+          "pass": true,
+          "detail": "largest=0.0119, user limit=0.3500"
+        },
+        {
+          "check": "helium_step_J",
+          "pass": true,
+          "detail": "max error=4.5311e-09; tol=0.05"
+        },
+        {
+          "check": "salt_step_J",
+          "pass": true,
+          "detail": "max error=3.68438e-07; tol=0.05"
+        },
+        {
+          "check": "salt_mass_step_kg",
+          "pass": true,
+          "detail": "max error=2.83731e-14; tol=1e-06"
+        },
+        {
+          "check": "no concurrent salt charging and discharging",
+          "pass": true,
+          "detail": "one-way dispatch policy"
+        },
+        {
+          "check": "pump entropy does not decrease",
+          "pass": true,
+          "detail": "\u0394s=2.05168 J/(kg K)"
+        },
+        {
+          "check": "at least one operating Rankine point",
+          "pass": true,
+          "detail": "28 sampled of 641 operating points"
+        },
+        {
+          "check": "steam_energy_W",
+          "pass": true,
+          "detail": "max discrepancy=1.7462e-10; tol=1.0"
+        },
+        {
+          "check": "turbine_W",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=1.0"
+        },
+        {
+          "check": "pump_W",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=1.0"
+        },
+        {
+          "check": "condenser_W",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=1.0"
+        },
+        {
+          "check": "electric_W",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=1.0"
+        },
+        {
+          "check": "rankine_first_law_W",
+          "pass": true,
+          "detail": "max discrepancy=1.7462e-10; tol=1.0"
+        },
+        {
+          "check": "exhaust_quality_fraction",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=1e-07"
+        },
+        {
+          "check": "helium_heating_W",
+          "pass": true,
+          "detail": "max discrepancy=7.567e-10; tol=1.0"
+        },
+        {
+          "check": "salt_charging_W",
+          "pass": true,
+          "detail": "max discrepancy=1.819e-12; tol=1.0"
+        },
+        {
+          "check": "salt_discharging_W",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=1.0"
+        },
+        {
+          "check": "steam_inlet_K",
+          "pass": true,
+          "detail": "max discrepancy=0.000178; tol=1.5"
+        },
+        {
+          "check": "turbine_entropy_J_kgK",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=0.05"
+        },
+        {
+          "check": "direct_he_to_water_W_K entropy generation nonnegative",
+          "pass": true,
+          "detail": "min sampled entropy generation=154.4032 W/K"
+        },
+        {
+          "check": "salt_to_water_W_K entropy generation nonnegative",
+          "pass": true,
+          "detail": "min sampled entropy generation=0.4588 W/K"
+        },
+        {
+          "check": "helium_to_salt_W_K entropy generation nonnegative",
+          "pass": true,
+          "detail": "min sampled entropy generation=1.5649 W/K"
+        },
+        {
+          "check": "electrical energy and cycle energy ratio",
+          "pass": true,
+          "detail": "\u03b7_rankine=26.741%, \u03b7_source=26.276%, electric=34.2762 kWh"
+        }
+      ],
+      "pass": true,
+      "rankine_electric_eff_pct": 26.741288805291102,
+      "source_to_electric_pct": 26.27647762873221,
+      "electric_kWh": 34.276205262368464
+    },
+    {
+      "case": "ramp",
+      "parameters": {
+        "boiler_pressure_Pa": 4000000.0,
+        "condenser_pressure_Pa": 40000.0,
+        "water_flow_kg_s": 0.09,
+        "eta_turbine": 0.85,
+        "eta_pump": 0.85,
+        "eta_generator": 0.96,
+        "eta_feedpump_motor": 0.9,
+        "helium_flow_kg_s": 0.6,
+        "helium_cp_J_kgK": 5193.0,
+        "helium_loop_capacity_J_K": 80000.0,
+        "initial_helium_T_K": 813.15,
+        "UA_direct_W_K": 2600.0,
+        "UA_charge_W_K": 1600.0,
+        "salt_mass_kg": 1000.0,
+        "initial_hot_fraction": 0.5,
+        "hot_tank_initial_T_K": 773.15,
+        "cold_tank_initial_T_K": 573.15,
+        "salt_cp_J_kgK": 1500.0,
+        "salt_freeze_limit_K": 563.15,
+        "max_salt_flow_kg_s": 0.7,
+        "UA_discharge_W_K": 2400.0,
+        "desired_steam_heat_kW": 290.0,
+        "max_helium_charge_fraction": 0.35,
+        "profile": "ramp",
+        "source_base_kW": 293.5,
+        "source_amplitude_kW": 50.0,
+        "period_s": 1000.0,
+        "ramp_start_s": 200.0,
+        "ramp_duration_s": 500.0,
+        "ramp_target_kW": 260.0,
+        "simulation_duration_s": 1600.0,
+        "dt_s": 2.5,
+        "exchanger_cells": 12,
+        "continue_thermal_after_trip": true
+      },
+      "completed_duration_s": 1600.0,
+      "trip_reason": null,
+      "thermal_limit": null,
+      "checks": [
+        {
+          "check": "monotonic equal-length time series",
+          "pass": true,
+          "detail": "points=641, ending at 1600.0 s"
+        },
+        {
+          "check": "helium energy closure",
+          "pass": true,
+          "detail": "residual=-7.6834e-08 J"
+        },
+        {
+          "check": "combined helium/salt energy closure",
+          "pass": true,
+          "detail": "residual=-1.7956e-06 J"
+        },
+        {
+          "check": "helium charger never exceeds valve limit",
+          "pass": true,
+          "detail": "largest=0.0000, user limit=0.3500"
+        },
+        {
+          "check": "helium_step_J",
+          "pass": true,
+          "detail": "max error=4.51109e-09; tol=0.05"
+        },
+        {
+          "check": "salt_step_J",
+          "pass": true,
+          "detail": "max error=4.82967e-07; tol=0.05"
+        },
+        {
+          "check": "salt_mass_step_kg",
+          "pass": true,
+          "detail": "max error=2.8394e-14; tol=1e-06"
+        },
+        {
+          "check": "no concurrent salt charging and discharging",
+          "pass": true,
+          "detail": "one-way dispatch policy"
+        },
+        {
+          "check": "pump entropy does not decrease",
+          "pass": true,
+          "detail": "\u0394s=2.05168 J/(kg K)"
+        },
+        {
+          "check": "at least one operating Rankine point",
+          "pass": true,
+          "detail": "28 sampled of 641 operating points"
+        },
+        {
+          "check": "steam_energy_W",
+          "pass": true,
+          "detail": "max discrepancy=1.7462e-10; tol=1.0"
+        },
+        {
+          "check": "turbine_W",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=1.0"
+        },
+        {
+          "check": "pump_W",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=1.0"
+        },
+        {
+          "check": "condenser_W",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=1.0"
+        },
+        {
+          "check": "electric_W",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=1.0"
+        },
+        {
+          "check": "rankine_first_law_W",
+          "pass": true,
+          "detail": "max discrepancy=1.7462e-10; tol=1.0"
+        },
+        {
+          "check": "exhaust_quality_fraction",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=1e-07"
+        },
+        {
+          "check": "helium_heating_W",
+          "pass": true,
+          "detail": "max discrepancy=8.7311e-10; tol=1.0"
+        },
+        {
+          "check": "salt_charging_W",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=1.0"
+        },
+        {
+          "check": "salt_discharging_W",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=1.0"
+        },
+        {
+          "check": "steam_inlet_K",
+          "pass": true,
+          "detail": "max discrepancy=0.000178; tol=1.5"
+        },
+        {
+          "check": "turbine_entropy_J_kgK",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=0.05"
+        },
+        {
+          "check": "direct_he_to_water_W_K entropy generation nonnegative",
+          "pass": true,
+          "detail": "min sampled entropy generation=154.4032 W/K"
+        },
+        {
+          "check": "salt_to_water_W_K entropy generation nonnegative",
+          "pass": true,
+          "detail": "min sampled entropy generation=4.7384 W/K"
+        },
+        {
+          "check": "helium_to_salt_W_K was active",
+          "pass": true,
+          "detail": "not active in this case; checked by separate case when flow occurs"
+        },
+        {
+          "check": "electrical energy and cycle energy ratio",
+          "pass": true,
+          "detail": "\u03b7_rankine=26.173%, \u03b7_source=27.189%, electric=32.5573 kWh"
+        }
+      ],
+      "pass": true,
+      "rankine_electric_eff_pct": 26.17332741242331,
+      "source_to_electric_pct": 27.18925952930118,
+      "electric_kWh": 32.557250143315294
+    },
+    {
+      "case": "sinusoidal",
+      "parameters": {
+        "boiler_pressure_Pa": 4000000.0,
+        "condenser_pressure_Pa": 40000.0,
+        "water_flow_kg_s": 0.09,
+        "eta_turbine": 0.85,
+        "eta_pump": 0.85,
+        "eta_generator": 0.96,
+        "eta_feedpump_motor": 0.9,
+        "helium_flow_kg_s": 0.6,
+        "helium_cp_J_kgK": 5193.0,
+        "helium_loop_capacity_J_K": 80000.0,
+        "initial_helium_T_K": 813.15,
+        "UA_direct_W_K": 2600.0,
+        "UA_charge_W_K": 1600.0,
+        "salt_mass_kg": 1000.0,
+        "initial_hot_fraction": 0.5,
+        "hot_tank_initial_T_K": 773.15,
+        "cold_tank_initial_T_K": 573.15,
+        "salt_cp_J_kgK": 1500.0,
+        "salt_freeze_limit_K": 563.15,
+        "max_salt_flow_kg_s": 0.7,
+        "UA_discharge_W_K": 2400.0,
+        "desired_steam_heat_kW": 290.0,
+        "max_helium_charge_fraction": 0.35,
+        "profile": "sinusoidal",
+        "source_base_kW": 293.5,
+        "source_amplitude_kW": 50.0,
+        "period_s": 1000.0,
+        "ramp_start_s": 200.0,
+        "ramp_duration_s": 500.0,
+        "ramp_target_kW": 260.0,
+        "simulation_duration_s": 1600.0,
+        "dt_s": 2.5,
+        "exchanger_cells": 12,
+        "continue_thermal_after_trip": true
+      },
+      "completed_duration_s": 1600.0,
+      "trip_reason": null,
+      "thermal_limit": null,
+      "checks": [
+        {
+          "check": "monotonic equal-length time series",
+          "pass": true,
+          "detail": "points=641, ending at 1600.0 s"
+        },
+        {
+          "check": "helium energy closure",
+          "pass": true,
+          "detail": "residual=-8.1956e-08 J"
+        },
+        {
+          "check": "combined helium/salt energy closure",
+          "pass": true,
+          "detail": "residual=1.0058e-06 J"
+        },
+        {
+          "check": "helium charger never exceeds valve limit",
+          "pass": true,
+          "detail": "largest=0.1557, user limit=0.3500"
+        },
+        {
+          "check": "helium_step_J",
+          "pass": true,
+          "detail": "max error=4.51109e-09; tol=0.05"
+        },
+        {
+          "check": "salt_step_J",
+          "pass": true,
+          "detail": "max error=3.62757e-07; tol=0.05"
+        },
+        {
+          "check": "salt_mass_step_kg",
+          "pass": true,
+          "detail": "max error=5.67324e-14; tol=1e-06"
+        },
+        {
+          "check": "no concurrent salt charging and discharging",
+          "pass": true,
+          "detail": "one-way dispatch policy"
+        },
+        {
+          "check": "pump entropy does not decrease",
+          "pass": true,
+          "detail": "\u0394s=2.05168 J/(kg K)"
+        },
+        {
+          "check": "at least one operating Rankine point",
+          "pass": true,
+          "detail": "28 sampled of 641 operating points"
+        },
+        {
+          "check": "steam_energy_W",
+          "pass": true,
+          "detail": "max discrepancy=1.1642e-10; tol=1.0"
+        },
+        {
+          "check": "turbine_W",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=1.0"
+        },
+        {
+          "check": "pump_W",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=1.0"
+        },
+        {
+          "check": "condenser_W",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=1.0"
+        },
+        {
+          "check": "electric_W",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=1.0"
+        },
+        {
+          "check": "rankine_first_law_W",
+          "pass": true,
+          "detail": "max discrepancy=1.1642e-10; tol=1.0"
+        },
+        {
+          "check": "exhaust_quality_fraction",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=1e-07"
+        },
+        {
+          "check": "helium_heating_W",
+          "pass": true,
+          "detail": "max discrepancy=1.1059e-09; tol=1.0"
+        },
+        {
+          "check": "salt_charging_W",
+          "pass": true,
+          "detail": "max discrepancy=1.4552e-11; tol=1.0"
+        },
+        {
+          "check": "salt_discharging_W",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=1.0"
+        },
+        {
+          "check": "steam_inlet_K",
+          "pass": true,
+          "detail": "max discrepancy=0.000178; tol=1.5"
+        },
+        {
+          "check": "turbine_entropy_J_kgK",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=0.05"
+        },
+        {
+          "check": "direct_he_to_water_W_K entropy generation nonnegative",
+          "pass": true,
+          "detail": "min sampled entropy generation=154.4032 W/K"
+        },
+        {
+          "check": "salt_to_water_W_K entropy generation nonnegative",
+          "pass": true,
+          "detail": "min sampled entropy generation=0.6670 W/K"
+        },
+        {
+          "check": "helium_to_salt_W_K entropy generation nonnegative",
+          "pass": true,
+          "detail": "min sampled entropy generation=4.5933 W/K"
+        },
+        {
+          "check": "electrical energy and cycle energy ratio",
+          "pass": true,
+          "detail": "\u03b7_rankine=26.665%, \u03b7_source=25.310%, electric=34.0279 kWh"
+        }
+      ],
+      "pass": true,
+      "rankine_electric_eff_pct": 26.66492694315936,
+      "source_to_electric_pct": 25.310252471661016,
+      "electric_kWh": 34.02790518411186
+    },
+    {
+      "case": "high_pressure",
+      "parameters": {
+        "boiler_pressure_Pa": 6000000.0,
+        "condenser_pressure_Pa": 40000.0,
+        "water_flow_kg_s": 0.1,
+        "eta_turbine": 0.85,
+        "eta_pump": 0.85,
+        "eta_generator": 0.96,
+        "eta_feedpump_motor": 0.9,
+        "helium_flow_kg_s": 0.6,
+        "helium_cp_J_kgK": 5193.0,
+        "helium_loop_capacity_J_K": 80000.0,
+        "initial_helium_T_K": 813.15,
+        "UA_direct_W_K": 2600.0,
+        "UA_charge_W_K": 1600.0,
+        "salt_mass_kg": 1000.0,
+        "initial_hot_fraction": 0.5,
+        "hot_tank_initial_T_K": 773.15,
+        "cold_tank_initial_T_K": 573.15,
+        "salt_cp_J_kgK": 1500.0,
+        "salt_freeze_limit_K": 563.15,
+        "max_salt_flow_kg_s": 0.7,
+        "UA_discharge_W_K": 2400.0,
+        "desired_steam_heat_kW": 290.0,
+        "max_helium_charge_fraction": 0.35,
+        "profile": "constant",
+        "source_base_kW": 293.5,
+        "source_amplitude_kW": 50.0,
+        "period_s": 1000.0,
+        "ramp_start_s": 200.0,
+        "ramp_duration_s": 500.0,
+        "ramp_target_kW": 260.0,
+        "simulation_duration_s": 1600.0,
+        "dt_s": 2.5,
+        "exchanger_cells": 12,
+        "continue_thermal_after_trip": true
+      },
+      "completed_duration_s": 1600.0,
+      "trip_reason": null,
+      "thermal_limit": null,
+      "checks": [
+        {
+          "check": "monotonic equal-length time series",
+          "pass": true,
+          "detail": "points=641, ending at 1600.0 s"
+        },
+        {
+          "check": "helium energy closure",
+          "pass": true,
+          "detail": "residual=-4.61e-08 J"
+        },
+        {
+          "check": "combined helium/salt energy closure",
+          "pass": true,
+          "detail": "residual=-1.5819e-06 J"
+        },
+        {
+          "check": "helium charger never exceeds valve limit",
+          "pass": true,
+          "detail": "largest=0.0119, user limit=0.3500"
+        },
+        {
+          "check": "helium_step_J",
+          "pass": true,
+          "detail": "max error=4.5402e-09; tol=0.05"
+        },
+        {
+          "check": "salt_step_J",
+          "pass": true,
+          "detail": "max error=4.28701e-07; tol=0.05"
+        },
+        {
+          "check": "salt_mass_step_kg",
+          "pass": true,
+          "detail": "max error=2.8407e-14; tol=1e-06"
+        },
+        {
+          "check": "no concurrent salt charging and discharging",
+          "pass": true,
+          "detail": "one-way dispatch policy"
+        },
+        {
+          "check": "pump entropy does not decrease",
+          "pass": true,
+          "detail": "\u0394s=3.08528 J/(kg K)"
+        },
+        {
+          "check": "at least one operating Rankine point",
+          "pass": true,
+          "detail": "28 sampled of 641 operating points"
+        },
+        {
+          "check": "steam_energy_W",
+          "pass": true,
+          "detail": "max discrepancy=1.7462e-10; tol=1.0"
+        },
+        {
+          "check": "turbine_W",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=1.0"
+        },
+        {
+          "check": "pump_W",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=1.0"
+        },
+        {
+          "check": "condenser_W",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=1.0"
+        },
+        {
+          "check": "electric_W",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=1.0"
+        },
+        {
+          "check": "rankine_first_law_W",
+          "pass": true,
+          "detail": "max discrepancy=1.7462e-10; tol=1.0"
+        },
+        {
+          "check": "exhaust_quality_fraction",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=1e-07"
+        },
+        {
+          "check": "helium_heating_W",
+          "pass": true,
+          "detail": "max discrepancy=8.1491e-10; tol=1.0"
+        },
+        {
+          "check": "salt_charging_W",
+          "pass": true,
+          "detail": "max discrepancy=4.5475e-13; tol=1.0"
+        },
+        {
+          "check": "salt_discharging_W",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=1.0"
+        },
+        {
+          "check": "steam_inlet_K",
+          "pass": true,
+          "detail": "max discrepancy=0.00058789; tol=1.5"
+        },
+        {
+          "check": "turbine_entropy_J_kgK",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=0.05"
+        },
+        {
+          "check": "direct_he_to_water_W_K entropy generation nonnegative",
+          "pass": true,
+          "detail": "min sampled entropy generation=171.1793 W/K"
+        },
+        {
+          "check": "salt_to_water_W_K was active",
+          "pass": true,
+          "detail": "not active in this case; checked by separate case when flow occurs"
+        },
+        {
+          "check": "helium_to_salt_W_K entropy generation nonnegative",
+          "pass": true,
+          "detail": "min sampled entropy generation=0.2000 W/K"
+        },
+        {
+          "check": "electrical energy and cycle energy ratio",
+          "pass": true,
+          "detail": "\u03b7_rankine=26.835%, \u03b7_source=26.816%, electric=34.9797 kWh"
+        }
+      ],
+      "pass": true,
+      "rankine_electric_eff_pct": 26.83539079019383,
+      "source_to_electric_pct": 26.815817097441144,
+      "electric_kWh": 34.97974363599545
+    },
+    {
+      "case": "low_inventory",
+      "parameters": {
+        "boiler_pressure_Pa": 4000000.0,
+        "condenser_pressure_Pa": 40000.0,
+        "water_flow_kg_s": 0.09,
+        "eta_turbine": 0.85,
+        "eta_pump": 0.85,
+        "eta_generator": 0.96,
+        "eta_feedpump_motor": 0.9,
+        "helium_flow_kg_s": 0.6,
+        "helium_cp_J_kgK": 5193.0,
+        "helium_loop_capacity_J_K": 80000.0,
+        "initial_helium_T_K": 813.15,
+        "UA_direct_W_K": 2600.0,
+        "UA_charge_W_K": 1600.0,
+        "salt_mass_kg": 600.0,
+        "initial_hot_fraction": 0.2,
+        "hot_tank_initial_T_K": 773.15,
+        "cold_tank_initial_T_K": 573.15,
+        "salt_cp_J_kgK": 1500.0,
+        "salt_freeze_limit_K": 563.15,
+        "max_salt_flow_kg_s": 0.7,
+        "UA_discharge_W_K": 2400.0,
+        "desired_steam_heat_kW": 290.0,
+        "max_helium_charge_fraction": 0.35,
+        "profile": "ramp",
+        "source_base_kW": 270.0,
+        "source_amplitude_kW": 50.0,
+        "period_s": 1000.0,
+        "ramp_start_s": 200.0,
+        "ramp_duration_s": 500.0,
+        "ramp_target_kW": 240.0,
+        "simulation_duration_s": 2800.0,
+        "dt_s": 2.5,
+        "exchanger_cells": 12,
+        "continue_thermal_after_trip": true
+      },
+      "completed_duration_s": 2147.5,
+      "trip_reason": "WET_TURBINE_EXHAUST",
+      "thermal_limit": "HELIUM_TEMPERATURE_LIMIT",
+      "checks": [
+        {
+          "check": "monotonic equal-length time series",
+          "pass": true,
+          "detail": "points=860, ending at 2147.5 s"
+        },
+        {
+          "check": "helium energy closure",
+          "pass": true,
+          "detail": "residual=-7.4506e-09 J"
+        },
+        {
+          "check": "combined helium/salt energy closure",
+          "pass": true,
+          "detail": "residual=-3.3528e-08 J"
+        },
+        {
+          "check": "helium charger never exceeds valve limit",
+          "pass": true,
+          "detail": "largest=0.3500, user limit=0.3500"
+        },
+        {
+          "check": "helium_step_J",
+          "pass": true,
+          "detail": "max error=4.5402e-09; tol=0.05"
+        },
+        {
+          "check": "salt_step_J",
+          "pass": true,
+          "detail": "max error=2.47266e-07; tol=0.05"
+        },
+        {
+          "check": "salt_mass_step_kg",
+          "pass": true,
+          "detail": "max error=7.10543e-15; tol=1e-06"
+        },
+        {
+          "check": "no concurrent salt charging and discharging",
+          "pass": true,
+          "detail": "one-way dispatch policy"
+        },
+        {
+          "check": "pump entropy does not decrease",
+          "pass": true,
+          "detail": "\u0394s=2.05168 J/(kg K)"
+        },
+        {
+          "check": "at least one operating Rankine point",
+          "pass": true,
+          "detail": "28 sampled of 754 operating points"
+        },
+        {
+          "check": "steam_energy_W",
+          "pass": true,
+          "detail": "max discrepancy=1.1642e-10; tol=1.0"
+        },
+        {
+          "check": "turbine_W",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=1.0"
+        },
+        {
+          "check": "pump_W",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=1.0"
+        },
+        {
+          "check": "condenser_W",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=1.0"
+        },
+        {
+          "check": "electric_W",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=1.0"
+        },
+        {
+          "check": "rankine_first_law_W",
+          "pass": true,
+          "detail": "max discrepancy=1.1642e-10; tol=1.0"
+        },
+        {
+          "check": "exhaust_quality_fraction",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=1e-07"
+        },
+        {
+          "check": "helium_heating_W",
+          "pass": true,
+          "detail": "max discrepancy=8.7311e-10; tol=1.0"
+        },
+        {
+          "check": "salt_charging_W",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=1.0"
+        },
+        {
+          "check": "salt_discharging_W",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=1.0"
+        },
+        {
+          "check": "steam_inlet_K",
+          "pass": true,
+          "detail": "max discrepancy=0.00073808; tol=1.5"
+        },
+        {
+          "check": "turbine_entropy_J_kgK",
+          "pass": true,
+          "detail": "max discrepancy=0; tol=0.05"
+        },
+        {
+          "check": "direct_he_to_water_W_K entropy generation nonnegative",
+          "pass": true,
+          "detail": "min sampled entropy generation=132.1707 W/K"
+        },
+        {
+          "check": "salt_to_water_W_K entropy generation nonnegative",
+          "pass": true,
+          "detail": "min sampled entropy generation=16.1969 W/K"
+        },
+        {
+          "check": "helium_to_salt_W_K was active",
+          "pass": true,
+          "detail": "not active in this case; checked by separate case when flow occurs"
+        },
+        {
+          "check": "electrical energy and cycle energy ratio",
+          "pass": true,
+          "detail": "\u03b7_rankine=25.484%, \u03b7_source=24.483%, electric=35.9498 kWh"
+        }
+      ],
+      "pass": true,
+      "rankine_electric_eff_pct": 25.483979278253884,
+      "source_to_electric_pct": 24.483373396648187,
+      "electric_kWh": 35.949753270745084
+    }
+  ],
+  "convergence": {
+    "dt5_vs_dt1_electric_pct": 0.008094147743560716,
+    "dt2_5_vs_dt1_electric_pct": 0.0029337228264474263,
+    "hx8_vs_hx24_electric_pct": 0.00014141036310585166,
+    "dt2_5_vs_dt1_helium_temperature_K": 0.042079058831404836,
+    "note": "A turbine-trip boundary can cause step-size-sensitive discontinuities. Inspect case histories if differences are large.",
+    "pass": true
+  }
+}
