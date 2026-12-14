@@ -189,7 +189,7 @@ score_key=benchmark_key(cfg)
 bmark=st.session_state.get('benchmark') if st.session_state.get('benchmark_key')==score_key else None
 if bmark is None:
     bmark=load_benchmark(cfg)
-if bmark is None:
+if bmark is None and st.button("Run optional optimization benchmark"):
     with st.status('Finding a feasible operating benchmark · first time for these fixed conditions',expanded=False) as opt_status:
         bar=st.progress(0.,text='Searching candidate operating conditions…')
         def show_progress(i,total):
